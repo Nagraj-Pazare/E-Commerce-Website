@@ -55,7 +55,7 @@ const orderSchema = new mongoose.Schema(
       paymentStatus: { type: String, required: true, default: "pending" }
     }
   },
-  { timestamps: true, expires: 1728000 }
+  { timestamps: true, expires: "20d" } //1728000 seconds
 );
 
 const Order = mongoose.model("Order", orderSchema);

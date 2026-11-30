@@ -4,7 +4,7 @@ const authUser = async (req, res, next)=>{
     // console.log(req.body);
     
     try {
-       const email = req.body.email || req.user.email;
+       const email = req.body.email || req.query.email;
        const user = await User.findOne({email});
        console.log("authUser: ", user);
        

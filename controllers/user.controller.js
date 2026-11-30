@@ -88,13 +88,9 @@ export const loginController = async (req, res) => {
 
       res.cookie("accessToken", accessToken, {
         httpOnly: true,
-        secure: true,
-        sameSite: "strict"
       });
       res.cookie("refreshToken", refreshToken, {
         httpOnly: true,
-        secure: true,
-        sameSite: "strict"
       });
       if(role == "admin"){
           return res.redirect("/admin-dashboard");
@@ -124,13 +120,10 @@ export const loginController = async (req, res) => {
 export const loginRouteController =  async (req, res) => {
   res.clearCookie("accessToken", {
     httpOnly: true,
-    secure: true,
-    sameSite: "strict",
   });
   res.clearCookie("refreshToken", {
     httpOnly: true,
-    secure: true,
-    sameSite: "strict",
+    
   });
   return res.status(200).render("login");
 }
@@ -159,12 +152,10 @@ export const googleCallbackController = async (req, res)=>{
               await newRefreshToken.save();
         res.cookie("accessToken", accessToken, {
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
             sameSite: 'lax',
         });
         res.cookie("refreshToken", refreshToken, {
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
             sameSite: 'lax',
         });
 

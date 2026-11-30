@@ -38,13 +38,6 @@ export const initSocket = (httpServer) => {
 
         io.to(userId).emit("receive_message", newMsg);
 
-        if (senderRole === "user") {
-          io.emit("new_customer_alert", {
-            userId,
-            senderName,
-            text: newMsg.text,
-          });
-        }
       } catch (error) {
         console.error("Socket message error:", error);
       }

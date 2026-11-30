@@ -55,8 +55,9 @@ export const addAddress = async (req, res) => {
 export const changeDefaultAddress = async (req, res) => {
   try {
     // console.log(req.body);
+    const { userId } = req.user;
     const { addressId } = req.body;
-    await Address.updateMany({}, { $set: { isDefault: false } });
+    await Address.updateMany({ userId }, { $set: { isDefault: false } });
     await Address.findByIdAndUpdate(
       { _id: addressId },
       { $set: { isDefault: true } },

@@ -56,7 +56,6 @@ export const authRefreshToken = async (req, res, next) => {
         req.body = pending.body;
         req.url = pending.url;
         req.originalUrl = pending.url;
-
         return req.app.handle(req, res);
       }
       console.log("REFRESH SUCCESSFUL. Redirecting back to:", redirectTo);

@@ -5,12 +5,7 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: [true, "Username is required."],
     match: /^[a-zA-Z0-9_]+$/,
-    validate: {
-      validator: function(v) {
-        return v && v.trim().length > 0; // Fails if empty or just spaces
-      },
-      message: "Username cannot be empty"
-    }
+    message: "Username cannot be empty"
   },
   role:{
     type: String,
@@ -25,12 +20,6 @@ const userSchema = new mongoose.Schema({
     required: [true, "Email is required."],
     unique: true,
     match: /.+\@.+\..+/,
-    validate: {
-      validator: function(v) {
-        return v && v.trim().length > 0; 
-      },
-      message: "Email cannot be empty"
-    }
   },
   password: {
     type: String,
@@ -41,7 +30,7 @@ const userSchema = new mongoose.Schema({
   googleId: {
     type: String,
     unique: true,
-    sparse: true,
+    sparse: true, //only include document contain field
   }
 });
 

@@ -26,8 +26,7 @@ app.use(cookieParser());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
-app.use(express.static('public')); 
-// app.use(express.static(path.join(__dirname)));
+app.use(express.static('public'));
 app.use(fileUpload({
   createParentPath: true
 }));
@@ -37,7 +36,6 @@ app.use(session({
   saveUninitialized: false,
   cookie: { secure: false }
 }));
-app.use(express.urlencoded({ extended: true }));
 app.set("view engine", "hbs");
 app.get("/refresh", authRefreshToken); 
 app.use("/", userRouter);
@@ -45,9 +43,8 @@ app.use("/", productRouter);
 app.use(passport.initialize());
 app.use(passport.session());
 
-app.set("view options", { layout: false });
-app.use((req, res, next) => {
-  res.status(404).render("error-page", {
+app.use((req, res) => {
+  return res.status(404).render("error-page", {
     statusCode: 404,
     errorTitle: "Page Not Found",
     errorMessage: "We couldn't find the page you were looking for."
@@ -58,13 +55,11 @@ app.use((err, req, res, next) => {
   console.error(err);
 
   const statusCode = err.statusCode || 500;
-
+  
   return res.status(statusCode).json({
     success: false,
-    message: err.message || "Something went wrong",
-    error: process.env.NODE_ENV === "production"
-      ? undefined
-      : err.stack,
+    message: err.message,
+    error: err.stack,
   });
 });
 

@@ -673,12 +673,6 @@ export const createOrder = async (req, res, next) => {
         if (!cartItem) {
           throw new Error("Cant find the Item in Cart to remove");
         }
-
-      },
-      {
-        readConcern: { level: "snapshot" },
-        writeConcern: { w: "majority" },
-        readPreference: "primary",
       },
     );
 
