@@ -9,11 +9,11 @@ export const loginLimiter = rateLimit({
   standardHeaders: 'draft-8',
   legacyHeaders: false,
 
-  store: new RedisStore({
-    sendCommand: (...args) => {
+  store: new RedisStore({ //batata hai express ko ki request count ko redis me store karo rather than tumhara local machine...
+    sendCommand: (...args) => { //! ye bridges the rate-limit-redis with official redis node.js client jo redis ke raw commands execute karta hai through 👇
       console.log('Redis command:', args);
 
-      return redisClient.sendCommand(args);
+      return redisClient.sendCommand(args); //! prints the exact redis command which are executing under the hood ex SCRIPT LOAD or EVALSHA...
     },
     prefix: 'login_rate_limit:',
   }),
